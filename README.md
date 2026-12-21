@@ -2,7 +2,11 @@
 
 Prototipo aislado para comprobar suscripciones simultáneas de velas M1. Está inspirado en el flujo de conexión de Sentinella, pero **no incorpora su motor, selector de operaciones, gestión de martingala ni funciones de compra/venta**.
 
-## Alcance de esta primera prueba
+## Versión 1.2 — corrección de autenticación
+
+La autenticación ahora usa el mensaje de nivel superior `authenticate` con el objeto de sesión directamente en `msg`, igual que el conector directo de Sentinella. Las solicitudes posteriores (por ejemplo, catálogo) continúan usando `sendMessage`. Esta diferencia era la causa del timeout observado en v1.1.
+
+## Alcance de esta prueba
 
 - Usa Chrome existente mediante CDP (`127.0.0.1:9222`) para capturar la autenticación del WebSocket oficial.
 - Abre una conexión WebSocket independiente con esa sesión.

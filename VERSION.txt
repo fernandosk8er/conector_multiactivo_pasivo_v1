@@ -1,1 +1,1 @@
-Conector MultiActivo Pasivo v1.1 - diagnóstico de etapa y traceback
+Conector MultiActivo Pasivo v1.2 - corrección del mensaje de autenticación

@@ -30,15 +30,14 @@ class Receiver:
                 raise ConnectionError('WebSocket cerrado')
             await self.ws.send_json(payload)
 
-    async def request(self, name, version, body, expected, timeout=20):
+    async def outer(self, name, msg, expected, timeout=20):
+        """Envía un mensaje de protocolo de nivel superior y espera su respuesta."""
         rid = self.rid(); fut = asyncio.get_running_loop().create_future()
         self.pending[rid] = (fut, set(expected))
-        msg = {'name': name, 'version': version}
-        if body is not None: msg['body'] = body
         try:
             self.stage = f"esperando respuesta: {name}"
             print(f"[ESPERA] {name} (límite {timeout}s)...", flush=True)
-            await self.send({'name':'sendMessage','msg':msg,'request_id':rid,
+            await self.send({'name':name, 'msg':msg, 'request_id':rid,
                              'local_time':int(time.monotonic()*1000)})
             try:
                 return await asyncio.wait_for(fut, timeout)
@@ -46,6 +45,11 @@ class Receiver:
                 raise TimeoutError(f"Sin respuesta del servidor para '{name}' después de {timeout}s.") from exc
         finally:
             self.pending.pop(rid, None)
+
+    async def request(self, name, version, body, expected, timeout=20):
+        msg = {'name': name, 'version': version}
+        if body is not None: msg['body'] = body
+        return await self.outer('sendMessage', msg, expected, timeout)
 
     async def subscribe(self, aid):
         await self.send({'name':'subscribeMessage','request_id':self.rid(),
@@ -65,7 +69,7 @@ class Receiver:
         print('[CONEXION] WebSocket abierto.', flush=True)
         self.reader = asyncio.create_task(self.read_loop())
         self.stage = 'autenticando sesión'
-        auth = await self.request('authenticate','1.0',self.session_data['auth'],['authenticated'])
+        auth = await self.outer('authenticate', self.session_data['auth'], ['authenticated'])
         if auth.get('msg') is not True:
             raise PermissionError('IQ Option rechazó la sesión. Captura una sesión nueva desde Chrome.')
         print('[AUTH] Sesión aceptada por IQ Option.')
