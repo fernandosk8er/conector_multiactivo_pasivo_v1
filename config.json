@@ -1,5 +1,7 @@
 {
   "cdp_host": "127.0.0.1",
   "cdp_port": 9222,
-  "subscription_delay_seconds": 0.04
+  "subscription_delay_seconds": 0.04,
+  "reconnect_base_seconds": 2,
+  "reconnect_max_seconds": 30
 }

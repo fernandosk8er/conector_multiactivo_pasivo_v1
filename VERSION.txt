@@ -1,1 +1,1 @@
-Conector MultiActivo Pasivo v1.2 - corrección del mensaje de autenticación
+Conector MultiActivo Pasivo v1.3 - reconexión automática y resuscripción M1
