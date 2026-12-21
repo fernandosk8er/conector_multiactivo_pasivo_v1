@@ -1,0 +1,5 @@
+{
+  "cdp_host": "127.0.0.1",
+  "cdp_port": 9222,
+  "subscription_delay_seconds": 0.04
+}

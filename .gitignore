@@ -1,0 +1,4 @@
+data/session.json
+data/session.tmp
+logs/
+__pycache__/
